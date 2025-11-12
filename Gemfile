@@ -8,6 +8,7 @@ gem "turbo-rails"
 gem "stimulus-rails"
 gem "jbuilder"
 gem "faraday"
+gem "sqlite3"
 
 gem "bootsnap", require: false
 
