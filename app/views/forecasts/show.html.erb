@@ -1,0 +1,20 @@
+<h1>Forecast for <%= @forecast.zip %></h1>
+
+<ul>
+  <li><strong>Current temperature:</strong> <%= @forecast.current_temp %>°F</li>
+  <% if @forecast.high && @forecast.low %>
+    <li><strong>High:</strong> <%= @forecast.high %>°F</li>
+    <li><strong>Low:</strong> <%= @forecast.low %>°F</li>
+  <% end %>
+  <% if @forecast.description %>
+    <li><strong>Conditions:</strong> <%= @forecast.description %></li>
+  <% end %>
+</ul>
+
+<% if @forecast.from_cache %>
+  <p style="color: gray;">(This result was loaded from cache)</p>
+<% else %>
+  <p style="color: green;">(Fresh data retrieved)</p>
+<% end %>
+
+<p><%= link_to "Check another location", new_forecast_path %></p>

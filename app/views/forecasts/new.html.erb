@@ -1,0 +1,18 @@
+<h1>Weather Forecast</h1>
+
+<p>Enter a U.S. address or ZIP code to get the current forecast.</p>
+
+<%= form_with scope: :forecast, url: forecasts_path, method: :post, local: true do |form| %>
+  <div>
+    <%= form.label :address, "Address or ZIP code" %><br>
+    <%= form.text_field :address, required: true, autofocus: true %>
+  </div>
+
+  <div style="margin-top: 1em;">
+    <%= form.submit "Get Forecast" %>
+  </div>
+<% end %>
+
+<% if flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
