@@ -3,7 +3,6 @@ require "json"
 
 class WeatherService
   BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
-  TTL      = 30.minutes
   COUNTRY  = "US"
   UNITS    = "imperial"
 
