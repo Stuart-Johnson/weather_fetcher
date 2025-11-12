@@ -1,20 +1,27 @@
-<h1>Forecast for <%= @forecast.zip %></h1>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="card-title">
+      Forecast for <%= @forecast.location || @forecast.zip %>
+      <% if @forecast.from_cache %>
+        <span class="badge bg-secondary ms-2">Cached</span>
+      <% else %>
+        <span class="badge bg-success ms-2">Fresh</span>
+      <% end %>
+    </h2>
 
-<ul>
-  <li><strong>Current temperature:</strong> <%= @forecast.current_temp %>°F</li>
-  <% if @forecast.high && @forecast.low %>
-    <li><strong>High:</strong> <%= @forecast.high %>°F</li>
-    <li><strong>Low:</strong> <%= @forecast.low %>°F</li>
-  <% end %>
-  <% if @forecast.description %>
-    <li><strong>Conditions:</strong> <%= @forecast.description %></li>
-  <% end %>
-</ul>
+    <ul class="list-group list-group-flush mt-3">
+      <li class="list-group-item"><strong>Current temperature:</strong> <%= @forecast.current_temp %>°F</li>
+      <% if @forecast.high && @forecast.low %>
+        <li class="list-group-item"><strong>High:</strong> <%= @forecast.high %>°F</li>
+        <li class="list-group-item"><strong>Low:</strong> <%= @forecast.low %>°F</li>
+      <% end %>
+      <% if @forecast.description %>
+        <li class="list-group-item"><strong>Conditions:</strong> <%= @forecast.description %></li>
+      <% end %>
+    </ul>
 
-<% if @forecast.from_cache %>
-  <p style="color: gray;">(This result was loaded from cache)</p>
-<% else %>
-  <p style="color: green;">(Fresh data retrieved)</p>
-<% end %>
-
-<p><%= link_to "Check another location", new_forecast_path %></p>
+    <div class="mt-4">
+      <%= link_to "Check another location", new_forecast_path, class: "btn btn-outline-primary" %>
+    </div>
+  </div>
+</div>

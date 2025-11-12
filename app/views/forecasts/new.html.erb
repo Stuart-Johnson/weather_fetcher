@@ -1,18 +1,16 @@
-<h1>Weather Forecast</h1>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="card-title mb-4">Weather Forecast</h1>
+    <p class="text-muted">Enter a U.S. address or ZIP code to get the current forecast.</p>
 
-<p>Enter a U.S. address or ZIP code to get the current forecast.</p>
-
-<%= form_with scope: :forecast, url: forecasts_path, method: :post, local: true do |form| %>
-  <div>
-    <%= form.label :address, "Address or ZIP code" %><br>
-    <%= form.text_field :address, required: true, autofocus: true %>
+    <%= form_with scope: :forecast, url: forecasts_path, method: :post, local: true, class: "row g-3" do |form| %>
+      <div class="col-md-8">
+        <%= form.label :address, "Address or ZIP code", class: "form-label" %>
+        <%= form.text_field :address, required: true, autofocus: true, class: "form-control" %>
+      </div>
+      <div class="col-md-4 d-flex align-items-end">
+        <%= form.submit "Get Forecast", class: "btn btn-primary w-100" %>
+      </div>
+    <% end %>
   </div>
-
-  <div style="margin-top: 1em;">
-    <%= form.submit "Get Forecast" %>
-  </div>
-<% end %>
-
-<% if flash[:alert] %>
-  <p style="color: red;"><%= flash[:alert] %></p>
-<% end %>
+</div>
