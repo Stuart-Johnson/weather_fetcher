@@ -1,24 +1,30 @@
-# README
+# Weather Forecaster
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A small Ruby on Rails application that retrieves and displays weather data for a given U.S. address or ZIP code.  
+The app uses the **OpenWeatherMap API**, caches results for 30 minutes per ZIP code, and shows a visual indicator when data is served from cache.
 
-Things you may want to cover:
+---
 
-* Ruby version
+## Features
 
-* System dependencies
+- Built with Ruby on Rails
+- Accepts any U.S. address or ZIP code
+- Retrieves current temperature, high, low, and conditions
+- Uses OpenWeatherMap API
+- Caches results for 30 minutes per ZIP code
+- Displays an indicator if the result came from cache
+- Includes unit and controller tests using Minitest and WebMock
+- Styled with Bootstrap 5
 
-* Configuration
+---
 
-* Database creation
+## Requirements
 
-* Database initialization
+- Ruby 3.x  
+- Rails 7.x  
+- OpenWeatherMap API key
 
-* How to run the test suite
+## Architecture
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- WeatherService for handling interface with weather api, and fetching weather data
+- Simple controller and views for submitting an address, sending the zip to the service, and displaying the results with simple bootstrap styling for ease of reading.
